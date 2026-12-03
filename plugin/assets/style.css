@@ -91,3 +91,10 @@ body {
 .graph-controls button:hover {
    background: #f0f0f0;
 }
+.no-data {
+  display: block;
+  padding: 2em 0;
+  color: #666;
+  font-style: italic;
+  text-align: center;
+}
