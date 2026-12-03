@@ -124,6 +124,14 @@ function _plotGraph(htmlid) {
             data.sort((d1, d2) => d1.measured_at.getTime() < d2.measured_at.getTime() ? -1 : 1);
         }
 
+        if (!data || data.length === 0) {
+            d3.select(`#${htmlid}-graph`).html("")
+                .append("span").attr("class", "no-data")
+                .text("No data available for this period.");
+            d3.select(`#${htmlid}-table`).html("");
+            return;
+        }
+
         // WA var xtent = d3.extent(data, function(d) { return toDate(d.measured_at); }),
         const xtent = d3.extent(data, d => d.measured_at),
             numCols = Math.round((xtent[1] - xtent[0]) / (24*60*60*1000)) + 1,
